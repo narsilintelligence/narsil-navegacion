@@ -1,12 +1,6 @@
 // NARSIL Intel Collector — background.js
 'use strict'
 
-// ── Mobile UA spoof for TikTok region extraction ────────────────────────────
-// Content scripts add X-Narsil-Mobile: 1 to identify region-fetch requests.
-// This listener intercepts those requests, removes the marker, and substitutes
-// the mobile User-Agent that TikTok requires to return the true account region.
-// Mirrors the GM_xmlhttpRequest + MOBILE_USER_AGENT approach of TikTracker.
-const MOBILE_UA = 'Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 musical_ly_40.6.0 BytedanceWebview/d8a21c6'
 const FIREFOX_DESKTOP_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:126.0) Gecko/20100101 Firefox/126.0'
 const UA_STORAGE_KEY = 'narsil_user_agent_state'
 const DEFAULT_UA_STATE = { enabled: false, value: FIREFOX_DESKTOP_UA, label: 'Por defecto' }
@@ -25,15 +19,14 @@ browser.storage.local.get(UA_STORAGE_KEY).then(data => {
   }
 }).catch(() => {})
 
+// User-Agent operativo: si el usuario ha activado uno, sustituye al del navegador en cada petición.
 browser.webRequest.onBeforeSendHeaders.addListener(
   function (details) {
-    const requestHeaders = details.requestHeaders || []
-    const hasMarker = requestHeaders.some(h => h.name === 'X-Narsil-Mobile')
-    if (!hasMarker && (!activeUserAgent.enabled || !activeUserAgent.value)) return {}
+    if (!activeUserAgent.enabled || !activeUserAgent.value) return {}
 
-    const headers = requestHeaders
-      .filter(h => h.name !== 'X-Narsil-Mobile' && h.name.toLowerCase() !== 'user-agent')
-    headers.push({ name: 'User-Agent', value: hasMarker ? MOBILE_UA : activeUserAgent.value })
+    const headers = (details.requestHeaders || [])
+      .filter(h => h.name.toLowerCase() !== 'user-agent')
+    headers.push({ name: 'User-Agent', value: activeUserAgent.value })
     return { requestHeaders: headers }
   },
   { urls: ['<all_urls>'] },

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import socket
 import sys
 import threading
@@ -74,6 +75,10 @@ def _estado(url: str, tiempo: float = 1.5) -> dict | None:
 
 def puerto_libre(host: str = NAV_HOST, puerto: int = NARSIL_PORT) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        # En POSIX, las conexiones recién cerradas retienen el puerto un minuto (TIME_WAIT) aunque ya
+        # nadie escuche. En Windows no hace falta, y allí esta opción daría por libre uno en uso.
+        if os.name != "nt":
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             s.bind((host, puerto))
             return True

@@ -1,0 +1,105 @@
+{
+ "status_code": 0,
+ "comments": [
+  {
+   "cid": "7689352105479372888",
+   "text": "Texto del comentario 89",
+   "aweme_id": "7000000000000000003",
+   "create_time": 1789712056,
+   "digg_count": 16,
+   "reply_id": "7687991459840000000",
+   "reply_comment_total": 0,
+   "comment_language": "en",
+   "user": {
+    "uid": "6904603168944947288",
+    "unique_id": "usuario_89",
+    "nickname": "Nombre visible 89",
+    "sec_uid": "SECUID_7288"
+   }
+  },
+  {
+   "cid": "7689367567361638489",
+   "text": "Texto del comentario 90",
+   "aweme_id": "7000000000000000003",
+   "create_time": 1789712193,
+   "digg_count": 23,
+   "reply_id": "7687991459840000000",
+   "reply_comment_total": 0,
+   "comment_language": "en",
+   "user": {
+    "uid": "6904974254119321689",
+    "unique_id": "usuario_90",
+    "nickname": "Nombre visible 90",
+    "sec_uid": "SECUID_1689"
+   }
+  },
+  {
+   "cid": "7689383029243904090",
+   "text": "Texto del comentario 91",
+   "aweme_id": "7000000000000000003",
+   "create_time": 1789712330,
+   "digg_count": 30,
+   "reply_id": "7687991459840000000",
+   "reply_comment_total": 0,
+   "comment_language": "en",
+   "user": {
+    "uid": "6905345339293696090",
+    "unique_id": "usuario_91",
+    "nickname": "Nombre visible 91",
+    "sec_uid": "SECUID_6090"
+   }
+  },
+  {
+   "cid": "7689398491126169691",
+   "text": "Texto del comentario 92",
+   "aweme_id": "7000000000000000003",
+   "create_time": 1789712467,
+   "digg_count": 37,
+   "reply_id": "7687991459840000000",
+   "reply_comment_total": 0,
+   "comment_language": "en",
+   "user": {
+    "uid": "6905716424468070491",
+    "unique_id": "usuario_92",
+    "nickname": "Nombre visible 92",
+    "sec_uid": "SECUID_0491"
+   }
+  },
+  {
+   "cid": "7689413953008435292",
+   "text": "Texto del comentario 93",
+   "aweme_id": "7000000000000000003",
+   "create_time": 1789712604,
+   "digg_count": 44,
+   "reply_id": "7687991459840000000",
+   "reply_comment_total": 0,
+   "comment_language": "en",
+   "user": {
+    "uid": "6906087509642444892",
+    "unique_id": "usuario_93",
+    "nickname": "Nombre visible 93",
+    "sec_uid": "SECUID_4892"
+   }
+  },
+  {
+   "cid": "7689429414890700893",
+   "text": "Texto del comentario 94",
+   "aweme_id": "7000000000000000003",
+   "create_time": 1789712741,
+   "digg_count": 1,
+   "reply_id": "7687991459840000000",
+   "reply_comment_total": 0,
+   "comment_language": "en",
+   "user": {
+    "uid": "6906458594816819293",
+    "unique_id": "usuario_94",
+    "nickname": "Nombre visible 94",
+    "sec_uid": "SECUID_9293"
+   }
+  }
+ ],
+ "cursor": 6,
+ "has_more": 0,
+ "total": 9,
+ "status_msg": ""
+}

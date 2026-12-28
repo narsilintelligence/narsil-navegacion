@@ -284,7 +284,9 @@
 
   // ── Route messages from injector.js ──────────────────────────────────────
   window.addEventListener('message', function (event) {
-    if (!event.data || !event.data.__narsil) return
+    // Solo injector.js, que corre en esta misma ventana: un marco o la web que abrió la pestaña no pueden
+    // colar datos en los informes.
+    if (event.source !== window || !event.data || !event.data.__narsil) return
     var msg = event.data
     var mod = NarsilModules[network]
     if (!mod) return
@@ -297,12 +299,6 @@
       try { mod.onPageData(msg.data.key, msg.data.data) } catch (_) {}
       clearTimeout(_refreshActionsTimer)
       _refreshActionsTimer = setTimeout(_renderActions, 200)
-    }
-
-    // TikTok secUid returned by injector on demand
-    if (msg.type === 'TIKTOK_SECUID' && msg.data && msg.data.secUid) {
-      var tt = NarsilModules['tiktok']
-      if (tt && typeof tt.setSecUid === 'function') tt.setSecUid(msg.data.secUid)
     }
   })
 

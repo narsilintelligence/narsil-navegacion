@@ -26,3 +26,19 @@ def test_si_el_puerto_no_se_libera_se_rinde_con_false():
         assert lanzador.esperar_puerto_libre(0.6, "127.0.0.1", ocupante.getsockname()[1]) is False
     finally:
         ocupante.close()
+
+
+def test_el_puerto_recien_cerrado_cuenta_como_libre():
+    servidor = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    servidor.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)      # como lo abre uvicorn
+    servidor.bind(("127.0.0.1", 0))
+    servidor.listen()
+    puerto = servidor.getsockname()[1]
+    cliente = socket.create_connection(("127.0.0.1", puerto))
+    atendido, _ = servidor.accept()
+    assert lanzador.puerto_libre("127.0.0.1", puerto) is False
+    atendido.close()            # cierra primero el servidor: el puerto queda en TIME_WAIT
+    time.sleep(0.1)
+    cliente.close()
+    servidor.close()
+    assert lanzador.puerto_libre("127.0.0.1", puerto) is True

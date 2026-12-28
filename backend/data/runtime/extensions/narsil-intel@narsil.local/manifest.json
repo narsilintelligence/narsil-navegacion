@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "NARSIL Intelligence Collector",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "NARSIL — extracción OSINT autorizada, user-agent operativo y grabación de evidencias en el navegador.",
   "browser_specific_settings": {
     "gecko": {

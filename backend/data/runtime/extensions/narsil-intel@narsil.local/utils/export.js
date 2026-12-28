@@ -116,7 +116,7 @@ var NarsilExport = {
       if (v == null) return ''
       return String(v)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-        .replace(/[\x00-\x08\x0B-\x0C\x0E-\x1F]/g, '')
+        .replace(/[\x00-\x08\x0B-\x0C\x0E-\x1F￾￿]/g, '')
     }
     function colName(n) {
       var s = ''
